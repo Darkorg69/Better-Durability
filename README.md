@@ -31,7 +31,6 @@ If you prefer a softer rule, the configuration only allows broken tools to break
 
 - **Never lose a tool** — at 1 durability the item becomes **Broken** instead of disappearing.
 - **Truly broken** — block breaking and right-click interactions are disabled by default.
-
 - **Blacklist** — items like Carrot on a Stick keep vanilla durability by default.
 - **Damageable items** — all tools, weapons, and other items are covered; use the blacklist for exceptions.
 - **Repairable** — you can repair the item at an anvil or with its repair material to restore normal behavior.
@@ -39,31 +38,28 @@ If you prefer a softer rule, the configuration only allows broken tools to break
 
 <p><img style="width: 100%; height: 100%;" src="https://i.ibb.co/q9ZCqmY/line.png" alt="Line"></p>
 
-
-
-
-<p><img style="width: 100%; height: 100%;" src="https://i.ibb.co/q9ZCqmY/line.png" alt="Line"></p>
-
 ## 🧰 Supported Items
 
-**Every item that can lose durability is supported.** If it has a durability bar, Better Durability covers it:
+**If it has a durability bar, this mod supports it.**
 
-- Pickaxes, axes, shovels, and hoes
-- Swords, bows, crossbows, and tridents
-- Shears, flint and steel, and fishing rods
-- Shields
-- Helmets, chestplates, leggings, and boots
-- Damageable items from other mods
+- Tools (Pickaxe, Axe, Shovel, and Hoe)
+- Weapons (Sword, Bow, Crossbow, and Trident)
+- Other (Shears, Flint and Steel, and Fishing Rod)
+- Shield
+- Armor (Helmets, Chestplate, Leggings, and Boots)
+- Most damageable items from other mods (there might be exceptions)
 
-Items without durability — blocks, food, potions, and similar — are not affected.
+Items without durability — blocks, food, potions, and similar — are not affected by the mod.
 
-A few items with unusual durability behavior are blacklisted by default and keep vanilla durability: **Carrot on a Stick** and **Warped Fungus on a Stick**. You can add more in the config.
+A few items with unusual durability behavior are blacklisted by default and keep vanilla durability: **Carrot on a Stick** and **Warped Fungus on a Stick**.
+
+You can add more in the config.
 
 <p><img style="width: 100%; height: 100%;" src="https://i.ibb.co/q9ZCqmY/line.png" alt="Line"></p>
 
 ## ⚙️ Configuration
 
-Better Durability uses [Light Config](https://github.com/Darkorg69/LightConfig). 
+Better Durability uses [Light Config](https://github.com/Darkorg69/LightConfig).
 
 Settings live in `serverconfig/betterdurability/gameplay-server.toml` and are hot-reloaded while the game is running.
 
