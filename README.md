@@ -6,7 +6,7 @@
 
 [![GitHub License](https://img.shields.io/github/license/darkorg69/better-durability)](https://github.com/Darkorg69/Better-Durability?tab=MIT-1-ov-file)
 
-[![CurseForge](https://img.shields.io/badge/CurseForge-Download-F16436?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/better-durability)
+[![CurseForge Downloads](https://img.shields.io/curseforge/dt/557094?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/better-durability)
 [![Modrinth Downloads](https://img.shields.io/modrinth/dt/better-durability?logo=modrinth)](https://modrinth.com/mod/better-durability)
 
 A mod to prevent your precious tools from breaking!
