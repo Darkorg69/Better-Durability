@@ -51,7 +51,7 @@ If you prefer a softer rule, the configuration only allows broken tools to break
 - Pickaxes, axes, shovels, and hoes
 - Swords, bows, crossbows, and tridents
 - Shears, flint and steel, and fishing rods
-- Shields and elytra
+- Shields
 - Helmets, chestplates, leggings, and boots
 - Damageable items from other mods
 
