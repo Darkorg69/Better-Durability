@@ -25,9 +25,4 @@ public class FabricPlatformHelper implements IPlatformHelper {
     public Path getGameDirectory() {
         return FabricLoader.getInstance().getGameDir();
     }
-
-    @Override
-    public Path getConfigDirectory() {
-        return FabricLoader.getInstance().getConfigDir();
-    }
 }

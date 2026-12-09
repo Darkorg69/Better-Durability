@@ -1,79 +1,85 @@
 package darkorg.betterdurability.common.config;
 
 import darkorg.betterdurability.common.BetterDurability;
+import darkorg.lightconfig.common.LightConfig;
+import darkorg.lightconfig.common.api.ConfigBuilder;
+import darkorg.lightconfig.common.api.ConfigRegistry;
+import darkorg.lightconfig.common.api.ModConfig;
+import darkorg.lightconfig.common.impl.value.DoubleValue;
+import darkorg.lightconfig.common.impl.value.ListStringValue;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.ForgeConfigSpec.ConfigValue;
 import org.apache.commons.lang3.tuple.Pair;
 
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
-public abstract class BetterDurabilityConfig {
+public final class BetterDurabilityConfig {
     public static final Gameplay GAMEPLAY;
-    public static final ForgeConfigSpec GAMEPLAY_SPEC;
-    public static final String GAMEPLAY_CONFIG_FILE_NAME = BetterDurability.MOD_ID + "-gameplay.toml";
+    public static final ModConfig GAMEPLAY_SPEC;
 
     static {
-        final Pair<Gameplay, ForgeConfigSpec> specPair = new ForgeConfigSpec.Builder().configure(Gameplay::new);
-        GAMEPLAY = specPair.getLeft();
-        GAMEPLAY_SPEC = specPair.getRight();
+        final Pair<Gameplay, ModConfig> gameplay = ConfigRegistry.configureServer(BetterDurability.MOD_ID, "gameplay", Gameplay::new);
+        GAMEPLAY = gameplay.getLeft();
+        GAMEPLAY_SPEC = gameplay.getRight();
     }
 
-    public static class Gameplay {
-        public final ConfigValue<Double> defaultItemDestroySpeed;
-        public final ConfigValue<Double> defaultItemBrokenDestroySpeed;
-        public final ConfigValue<String> blacklist;
+    public static void registerAll() {
+        LightConfig.register(GAMEPLAY_SPEC);
+    }
 
-        Gameplay(ForgeConfigSpec.Builder pBuilder) {
-            pBuilder.comment("Settings related to gameplay").push("gameplay");
+    public static final class Gameplay {
+        public final DoubleValue defaultItemDestroySpeed;
+        public final DoubleValue defaultItemBrokenDestroySpeed;
+        public final ListStringValue blacklist;
 
-            defaultItemDestroySpeed = pBuilder
-                    .comment("Change default vanilla item destroy speed")
-                    .comment("This value should always be higher than 'defaultBrokenSpeed'")
-                    .defineInRange("defaultItemDestroySpeed", 1.0F, 1.0F, Double.MAX_VALUE);
+        public Gameplay(ConfigBuilder pBuilder) {
+            this.defaultItemDestroySpeed = pBuilder.defineInRange("defaultItemDestroySpeed", 1.0D, 1.0D, Double.MAX_VALUE,
+                    "Change the default vanilla item destroy speed. This value should always be higher than defaultItemBrokenDestroySpeed.");
 
-            defaultItemBrokenDestroySpeed = pBuilder
-                    .comment("Change default broken item destroy speed.")
-                    .comment("This value should always be equal or lower than 'defaultDestroySpeed'")
-                    .comment("Setting this value to 0.0, will essentially make broken tools not able to break a block")
-                    .comment("If value is > 0.0, then broken items will still be able to break a block")
-                    .comment("Note: Regardless of this value, broken items will never be able to 'harvest' a block, if the block requires the correct tool to drop.")
-                    .comment("Example: Broken pickaxe will not drop stone, even if it can break the stone")
-                    .defineInRange("defaultItemBrokenDestroySpeed", 1.0F, 0.0F, Double.MAX_VALUE);
+            this.defaultItemBrokenDestroySpeed = pBuilder.defineInRange("defaultItemBrokenDestroySpeed", 0.0D, 0.0D, Double.MAX_VALUE,
+                    "Destroy speed of a broken item. 0.0 means broken items cannot break blocks. Values above 0.0 let them break blocks at that speed; 1.0 behaves like a bare hand. Broken items never harvest blocks that require the correct tool.");
 
-            blacklist = pBuilder
-                    .comment("Items in this list will follow vanilla durability logic")
-                    .define("blacklist", "minecraft:carrot_on_a_stick, minecraft:warped_fungus_on_a_stick");
-            pBuilder.pop();
+            this.blacklist = pBuilder.defineList("blacklist",
+                    List.of("minecraft:carrot_on_a_stick", "minecraft:warped_fungus_on_a_stick"),
+                    "Items in this list follow vanilla durability logic. Accepts item IDs.");
         }
     }
 
-    private static List<Item> blacklist;
+    private static List<String> cachedBlacklistSource;
+    private static Set<Item> cachedBlacklist = Set.of();
 
     public static boolean isBlacklisted(Item pItem) {
-        if (BetterDurabilityConfig.blacklist == null) {
-            BetterDurabilityConfig.blacklist = BetterDurabilityConfig.parseItemListConfig(BetterDurabilityConfig.GAMEPLAY.blacklist);
+        List<String> source = GAMEPLAY.blacklist.get();
+        if (source != cachedBlacklistSource) {
+            cachedBlacklistSource = source;
+            cachedBlacklist = parseItemList(source);
         }
-        return BetterDurabilityConfig.blacklist.contains(pItem);
+        return cachedBlacklist.contains(pItem);
     }
 
-    public static List<Item> parseItemListConfig(ConfigValue<String> pConfigList) {
-        List<Item> items = new ArrayList<>();
-        //Strip all white-spaces from the config value
-        String config = pConfigList.get().replaceAll("\\s+", "");
-        if (!config.isEmpty()) {
-            if (config.matches("^(\\w+:\\w+,)*(\\w+:\\w+)$")) {
-                String[] split = config.split(",");
-                for (String entry : split) {
-                    String[] splitEntry = entry.strip().split(":");
-                    items.add(BuiltInRegistries.ITEM.get(new ResourceLocation(splitEntry[0], splitEntry[1])));
-                }
-            } else {
-                BetterDurability.LOGGER.error("Malformed [blacklist] config value! Cannot parse: [{}]", config);
+    private static Set<Item> parseItemList(List<String> pEntries) {
+        Set<Item> items = new HashSet<>();
+        for (String rawEntry : pEntries) {
+            String entry = rawEntry == null ? "" : rawEntry.trim();
+            if (entry.isEmpty()) {
+                continue;
             }
+
+            ResourceLocation id = ResourceLocation.tryParse(entry);
+            if (id == null) {
+                BetterDurability.LOGGER.warn("Cannot parse malformed item in [blacklist]: [{}]", rawEntry);
+                continue;
+            }
+
+            Item item = BuiltInRegistries.ITEM.get(id);
+            if (item == null) {
+                BetterDurability.LOGGER.warn("Unknown item in [blacklist]: [{}]", rawEntry);
+                continue;
+            }
+            items.add(item);
         }
         return items;
     }

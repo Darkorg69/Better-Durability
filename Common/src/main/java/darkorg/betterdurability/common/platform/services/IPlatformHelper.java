@@ -35,6 +35,4 @@ public interface IPlatformHelper {
     }
 
     Path getGameDirectory();
-
-    Path getConfigDirectory();
 }

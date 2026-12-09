@@ -1,5 +1,6 @@
 package darkorg.betterdurability.common;
 
+import darkorg.betterdurability.common.config.BetterDurabilityConfig;
 import darkorg.betterdurability.common.platform.Services;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,13 +16,7 @@ public class BetterDurability {
                 Services.PLATFORM_HELPER.getEnvironmentName()
         );
 
-        //Init server configs before anything else!
-        Services.CONFIG_HELPER.initServerConfigs();
-
-        //Init event listeners for configuration files.
-        Services.CONFIG_HELPER.initListeners();
-
-        //Init mod event listeners
+        BetterDurabilityConfig.registerAll();
         Services.EVENT_HELPER.initListeners();
     }
 
@@ -31,9 +26,6 @@ public class BetterDurability {
                 Services.PLATFORM_HELPER.getEnvironmentName()
         );
 
-        //Init client configs before anything else!
-        Services.CONFIG_HELPER.initClientConfigs();
-        //Init event listeners for configuration files.
         Services.EVENT_HELPER.initClientListeners();
     }
 

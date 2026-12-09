@@ -1,12 +1,13 @@
 subprojects {
     apply plugin: 'java'
 
+    group = project.property('project_group')
+    version = project.property('mod_version')
     java.toolchain.languageVersion = JavaLanguageVersion.of(17)
     java.withSourcesJar()
-    java.withJavadocJar()
 
     jar {
-        from(rootProject.file("LICENSE")) {
+        from(rootProject.file("LICENCE")) {
             rename { "${it}_${mod_id}" }
         }
         manifest {
@@ -24,7 +25,7 @@ subprojects {
     }
 
     sourcesJar {
-        from(rootProject.file("LICENSE")) {
+        from(rootProject.file("LICENCE")) {
             rename { "${it}_${mod_name}" }
         }
     }
@@ -32,7 +33,6 @@ subprojects {
     repositories {
         mavenCentral()
         maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-        maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" }
         maven { url = "https://dvs1.progwml6.com/files/maven/" }
         maven { url = "https://maven.blamejared.com/" }
         maven { url = "https://modmaven.dev" }
@@ -45,37 +45,42 @@ subprojects {
     }
 
     processResources {
-        def properties = ["projectGroup"                : project.group,
+        def properties = ["projectGroup"              : project.group,
                           //Mod
-                          "mod_id"                      : mod_id,
-                          "mod_version"                 : mod_version,
-                          "mod_name"                    : mod_name,
+                          "mod_id"                    : mod_id,
+                          "mod_version"               : mod_version,
+                          "mod_name"                  : mod_name,
                           //Minecraft
-                          "minecraft_version"           : minecraft_version,
-                          "minecraft_version_range"     : minecraft_version_range,
+                          "minecraft_version"         : minecraft_version,
+                          "minecraft_version_range"   : minecraft_version_range,
                           //Common
-                          "authors"                     : authors,
-                          "license"                     : license,
-                          "credits"                     : credits,
-                          "mod_description"             : mod_description,
-                          "displayURL"                  : displayURL,
-                          "issueTrackerURL"             : issueTrackerURL,
-                          "updateJSONURL"               : updateJSONURL,
+                          "authors"                   : authors,
+                          "license"                   : license,
+                          "credits"                   : credits,
+                          "mod_description"           : mod_description,
+                          "displayURL"                : displayURL,
+                          "issueTrackerURL"           : issueTrackerURL,
+                          "sources"                   : sources,
+                          "updateJSONURL"             : updateJSONURL,
                           //Forge
-                          "forge_version"               : forge_version,
-                          "forge_mod_version_range"     : forge_mod_version_range,
-                          "forge_loader_version_range"  : forge_loader_version_range,
+                          "forge_version"             : forge_version,
+                          "forge_loader_version_range": forge_loader_version_range,
                           //Fabric
-                          "fabric_version"              : fabric_version,
-                          "fabric_loader_version"       : fabric_loader_version,
-                          //Required dependencies
-                          "fcap_version"                : fcap_version,
-                          "fcap_version_range"          : fcap_version_range,
-                          "forge_config_screens_version": forge_config_screens_version,
-                          //Optional dependencies
-                          "jei_version"                 : jei_version,
-                          //Parchment mappings
-                          "parchment_version"           : parchment_version]
+                          "fabric_version"            : fabric_version,
+                          "fabric_loader_version"     : fabric_loader_version,
+                          //Dependencies
+                          "lightconfig_version"       : lightconfig_version,
+                          "nightconfig_version"       : nightconfig_version,
+                          //Parchment
+                          "parchment_version"         : parchment_version,
+                          //Optional Dependencies
+                          "modmenu_version"           : modmenu_version,
+                          "jei_version"               : jei_version,
+                          //Curse maven
+                          "jade_forge"                : jade_forge,
+                          "jade_fabric"               : jade_fabric,
+                          "mezzconfig_forge"          : mezzconfig_forge,
+                          "mezzconfig_fabric"         : mezzconfig_fabric]
 
         filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', '*.mixins.json', 'update.json']) {
             expand(properties)
@@ -83,4 +88,8 @@ subprojects {
 
         inputs.properties(properties)
     }
+}
+
+tasks.register('clean', Delete) {
+    delete layout.buildDirectory
 }

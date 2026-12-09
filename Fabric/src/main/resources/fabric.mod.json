@@ -8,8 +8,9 @@
     "${authors}"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "homepage": "${displayURL}",
+    "sources": "${sources}",
+    "issues": "${issueTrackerURL}"
   },
   "license": "${license}",
   "icon": "${mod_id}.png",
@@ -32,14 +33,12 @@
     "${mod_id}.common.mixins.json",
     "${mod_id}.fabric.mixins.json"
   ],
-  "accessWidener": "betterdurability.accesswidener",
+  "accessWidener": "${mod_id}.accesswidener",
   "depends": {
     "java": ">=17",
     "minecraft": "${minecraft_version}",
     "fabricloader": ">=${fabric_loader_version}",
-    "forgeconfigapiport": ">=${fcap_version}"
-  },
-  "suggests": {
-    "another-mod": "*"
+    "fabric-api": "*",
+    "lightconfig": ">=${lightconfig_version}"
   }
 }
