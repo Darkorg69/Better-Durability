@@ -22,8 +22,8 @@ Currently all damageable items are supported. Broken items are meant to be compl
 If you prefer a softer rule, the configuration only allows broken tools to break blocks like a bare hand.
 
 **Requires Light Config:**
-[![CurseForge](https://img.shields.io/badge/CurseForge-Light%20Config-F16436?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/lightconfig)
-[![Modrinth](https://img.shields.io/badge/Modrinth-Light%20Config-1BD96A?logo=modrinth)](https://modrinth.com/mod/lightconfig)
+[![CurseForge](https://img.shields.io/badge/CurseForge-Light%20Config-F16436?logo=curseforge)](https://www.curseforge.com/minecraft/mc-mods/light-config)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Light%20Config-1BD96A?logo=modrinth)](https://modrinth.com/mod/light-config)
 
 <p><img style="width: 100%; height: 100%;" src="https://i.ibb.co/q9ZCqmY/line.png" alt="Line"></p>
 
@@ -59,7 +59,7 @@ You can add more in the config.
 
 ## ⚙️ Configuration
 
-Better Durability uses [Light Config](https://github.com/Darkorg69/LightConfig).
+Better Durability uses [Light Config](https://github.com/Darkorg69/Light-Config).
 
 Settings live in `serverconfig/betterdurability/gameplay-server.toml` and are hot-reloaded while the game is running.
 
