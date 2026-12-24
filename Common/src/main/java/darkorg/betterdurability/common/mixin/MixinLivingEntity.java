@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
@@ -30,7 +29,6 @@ public abstract class MixinLivingEntity {
      */
     @ModifyVariable(method = "hurt", argsOnly = true, at = @At(value = "CONSTANT", args = "floatValue=0.75"))
     private float BetterDurability$hurt(float value) {
-        // Fun fact: Helmet can be hurt by ANVIL and FALLING_BLOCK damage, which does not bypass armor, so helmet will be double-damaged in such occasions.
         return ModItemStack.isBroken(this.getItemBySlot(EquipmentSlot.HEAD)) ? value / 0.75F : value;
     }
 
@@ -48,17 +46,6 @@ public abstract class MixinLivingEntity {
                     pCallbackInfoReturnable.cancel();
                 }
             }
-        }
-    }
-
-    /**
-     * Prevent Soul Speed from applying and damaging the boots.
-     */
-    @Inject(method = "tryAddSoulSpeed()V", cancellable = true, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;addTransientModifier(Lnet/minecraft/world/entity/ai/attributes/AttributeModifier;)V"))
-    private void BetterDurability$tryAddSoulSpeed(CallbackInfo pCallbackInfo) {
-        ItemStack itemStack = this.getItemBySlot(EquipmentSlot.FEET);
-        if (ModItemStack.isBroken(itemStack)) {
-            pCallbackInfo.cancel();
         }
     }
 }

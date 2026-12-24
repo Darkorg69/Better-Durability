@@ -5,8 +5,13 @@
     "1.1.0": "Now uses Light Config. Broken items are unusable by default, with an option to break blocks like a bare hand. Fixed broken items still being usable for block interactions. Updated Fabric and Forge versions.",
     "1.1.1": "Fixed Forge mixins not loading in production, which caused a crash when opening the creative inventory."
   },
+  "1.21.1": {
+    "26.1": "Initial 1.21.1 release for Fabric and NeoForge. Restored the vanilla break sound when an item becomes broken at one durability."
+  },
   "promos": {
     "1.20.1-latest": "1.1.1",
-    "1.20.1-recommended": "1.1.1"
+    "1.20.1-recommended": "1.1.1",
+    "1.21.1-latest": "26.1",
+    "1.21.1-recommended": "26.1"
   }
 }

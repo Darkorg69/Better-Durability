@@ -1,16 +1,16 @@
-package darkorg.betterdurability.forge.platform;
+package darkorg.betterdurability.neoforge.platform;
 
 import darkorg.betterdurability.common.platform.services.IPlatformHelper;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.loading.FMLLoader;
-import net.minecraftforge.fml.loading.FMLPaths;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.fml.loading.FMLPaths;
 
 import java.nio.file.Path;
 
-public final class ForgePlatformHelper implements IPlatformHelper {
+public final class NeoForgePlatformHelper implements IPlatformHelper {
     @Override
     public String getPlatformName() {
-        return "Forge";
+        return "NeoForge";
     }
 
     @Override
@@ -20,7 +20,7 @@ public final class ForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public boolean isDevelopmentEnvironment() {
-        return !FMLLoader.isProduction();
+        return !FMLEnvironment.production;
     }
 
     @Override

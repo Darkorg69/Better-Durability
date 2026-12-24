@@ -1,10 +1,10 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "darkorg.betterdurability.forge.mixin",
-  "refmap": "${mod_id}.refmap.json",
-  "compatibilityLevel": "JAVA_17",
+  "package": "darkorg.betterdurability.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "MixinItemStack"
   ],
   "client": [
   ],
