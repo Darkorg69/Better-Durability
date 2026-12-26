@@ -1,6 +1,7 @@
 {
   "pack": {
     "description": "${mod_name} Mod Resources",
-    "pack_format": 34
+    "min_format": 104,
+    "max_format": 104
   }
 }

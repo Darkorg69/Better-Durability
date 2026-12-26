@@ -1,5 +1,3 @@
-modLoader="javafml"
-loaderVersion="${neoforge_loader_version_range}"
 license="${license}"
 issueTrackerURL="${issueTrackerURL}"
 
@@ -10,7 +8,7 @@ displayName="${mod_name}"
 description='''${mod_description}'''
 authors="${authors}"
 credits="${credits}"
-logoFile="${mod_id}.png"
+iconFile="${mod_id}.png"
 displayURL="${displayURL}"
 updateJSONURL="${updateJSONURL}"
 

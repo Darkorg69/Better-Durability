@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
+import org.apache.commons.lang3.function.TriConsumer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -73,8 +74,8 @@ public abstract class MixinItemStack implements UnbreakableItemStack {
     /**
      * Discard attribute modifiers.
      */
-    @Inject(method = "forEachModifier(Lnet/minecraft/world/entity/EquipmentSlotGroup;Ljava/util/function/BiConsumer;)V", at = @At(value = "HEAD"), cancellable = true)
-    private void BetterDurability$forEachModifierGroup(EquipmentSlotGroup pSlotGroup, BiConsumer<?, ?> pConsumer, CallbackInfo pCallbackInfo) {
+    @Inject(method = "forEachModifier(Lnet/minecraft/world/entity/EquipmentSlotGroup;Lorg/apache/commons/lang3/function/TriConsumer;)V", at = @At(value = "HEAD"), cancellable = true)
+    private void BetterDurability$forEachModifierGroup(EquipmentSlotGroup pSlotGroup, TriConsumer<?, ?, ?> pConsumer, CallbackInfo pCallbackInfo) {
         if (this.betterDurability$isBroken()) {
             pCallbackInfo.cancel();
         }

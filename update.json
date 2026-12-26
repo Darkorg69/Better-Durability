@@ -8,10 +8,15 @@
   "1.21.1": {
     "26.1": "Initial 1.21.1 release for Fabric and NeoForge. Restored the vanilla break sound when an item becomes broken at one durability."
   },
+  "26.4.1": {
+    "26.1": "Initial 26.4.1 release for Fabric and NeoForge."
+  },
   "promos": {
     "1.20.1-latest": "1.1.1",
     "1.20.1-recommended": "1.1.1",
     "1.21.1-latest": "26.1",
-    "1.21.1-recommended": "26.1"
+    "1.21.1-recommended": "26.1",
+    "26.4.1-latest": "26.1",
+    "26.4.1-recommended": "26.1"
   }
 }

@@ -8,7 +8,7 @@ import darkorg.lightconfig.common.api.ModConfig;
 import darkorg.lightconfig.common.impl.value.DoubleValue;
 import darkorg.lightconfig.common.impl.value.ListStringValue;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -68,13 +68,13 @@ public final class BetterDurabilityConfig {
                 continue;
             }
 
-            ResourceLocation id = ResourceLocation.tryParse(entry);
+            Identifier id = Identifier.tryParse(entry);
             if (id == null) {
                 BetterDurability.LOGGER.warn("Cannot parse malformed item in [blacklist]: [{}]", rawEntry);
                 continue;
             }
 
-            Item item = BuiltInRegistries.ITEM.get(id);
+            Item item = BuiltInRegistries.ITEM.getValue(id);
             if (item == null) {
                 BetterDurability.LOGGER.warn("Unknown item in [blacklist]: [{}]", rawEntry);
                 continue;

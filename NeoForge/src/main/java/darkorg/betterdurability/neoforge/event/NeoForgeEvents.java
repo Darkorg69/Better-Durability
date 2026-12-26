@@ -25,7 +25,7 @@ public final class NeoForgeEvents {
     @SubscribeEvent
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem pEvent) {
         Player player = pEvent.getEntity();
-        cancelIfHandled(pEvent, ModEvents.onRightClickItem(player, pEvent.getLevel(), pEvent.getHand()).getResult());
+        cancelIfHandled(pEvent, ModEvents.onRightClickItem(player, pEvent.getLevel(), pEvent.getHand()));
     }
 
     private static void cancelIfHandled(PlayerInteractEvent.RightClickBlock pEvent, InteractionResult pResult) {

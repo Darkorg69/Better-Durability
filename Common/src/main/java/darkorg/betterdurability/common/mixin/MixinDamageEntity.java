@@ -18,9 +18,9 @@ public class MixinDamageEntity {
      * Prevent Thorns damage from a broken armor piece.
      */
     @Inject(method = "apply", at = @At(value = "HEAD"), cancellable = true)
-    private void BetterDurability$apply(ServerLevel pLevel, int pEnchantmentLevel, EnchantedItemInUse pItem, Entity pTarget, Vec3 pPosition, CallbackInfo pCallbackInfo) {
+    private void BetterDurability$apply(ServerLevel serverLevel, int enchantmentLevel, EnchantedItemInUse item, Entity entity, Vec3 position, CallbackInfo pCallbackInfo) {
         DamageEntity effect = (DamageEntity) (Object) this;
-        if (effect.damageType().is(DamageTypes.THORNS) && ModItemStack.isBroken(pItem.itemStack())) {
+        if (effect.damageType().is(DamageTypes.THORNS) && ModItemStack.isBroken(item.itemStack())) {
             pCallbackInfo.cancel();
         }
     }
